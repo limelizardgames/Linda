@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>In Loving Memory of Linda Autry · 1949–2026</title>
+  <link rel="icon" href="assets/butterfly.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="album.js"></script>
+  <script defer src="memorial.js"></script>
+</head>
+<body id="home">
+<a class="skip" href="#slideshow">Skip to slideshow</a>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+  <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21 3.8 13C-2 6.8 5.8-.8 12 5.8 18.2-.8 26 6.8 20.2 13Z"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4Q6 2 8 3L21 11Q22.5 12 21 13L8 21Q6 22 6 20Z"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14m8-14v14"/></symbol>
+  <symbol id="left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+  <symbol id="right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></symbol>
+  <symbol id="film" viewBox="0 0 24 24"><path d="M3 6h12v12H3zM15 10.5l6-3.5v10l-6-3.5"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M9 3H3v6m18 0V3h-6M3 15v6h6m6 0h6v-6"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+  <symbol id="sprig" viewBox="0 0 72 34">
+    <path d="M2 27Q36 27 67 7" fill="none" stroke-width="1.4"/>
+    <path stroke="none" fill="currentColor" d="M18 26Q9 26 5 16Q16 17 18 26M30 23Q19 19 19 9Q30 14 30 23M42 19Q34 16 36 4Q44 11 42 19M53 15Q52 7 61 2Q61 10 53 15M61 11Q66 4 72 6Q70 11 61 11M46 18Q59 14 65 17Q59 24 46 18M31 23Q39 21 50 27Q38 30 31 23M15 27Q23 25 30 32Q19 34 15 27"/>
+  </symbol>
+</svg>
+<header>
+  <div class="bar">
+    <a class="mark" href="#home" aria-label="Linda Autry, home"><img src="assets/butterfly.svg" alt="">LA</a>
+    <nav aria-label="Main"><a href="#home" aria-current="location">Home</a><a href="#slideshow">Slideshow</a><a href="#video">Video</a><a href="#story">Her Story</a><a href="#tributes">Tributes</a></nav>
+    <button class="outline write"><svg aria-hidden="true"><use href="#heart"/></svg>Leave a Tribute</button>
+  </div>
+</header>
+<main>
+  <section class="hero" aria-labelledby="name">
+    <div class="portrait"><img src="photos/123.jpg" alt="Linda smiling in a patterned blouse and gold earrings"></div>
+    <p class="eyebrow">In Loving Memory</p>
+    <h1 id="name">Linda Autry</h1>
+    <p class="dates"><time datetime="1949-03-21">March 21, 1949</time> <span>—</span> <time datetime="2026-12-21">December 21, 2026</time></p>
+    <div class="hero-actions">
+      <a id="watch" href="#slideshow" class="primary"><svg aria-hidden="true"><use href="#play"/></svg>Play Slideshow</a>
+      <a id="watch-video" href="#video" class="outline"><svg aria-hidden="true"><use href="#film"/></svg>Watch Video</a>
+    </div>
+  </section>
+
+  <section id="slideshow" aria-labelledby="photos-title">
+    <h2 id="photos-title" class="sprigs"><svg aria-hidden="true"><use href="#sprig"/></svg>A Life in Photos<svg aria-hidden="true"><use href="#sprig"/></svg></h2>
+    <div id="viewer" role="region" aria-roledescription="carousel" aria-label="Linda’s photographs" tabindex="0">
+      <div class="film">
+        <div class="peek before" aria-hidden="true"><img alt=""></div>
+        <div id="frame"><img id="photo" alt="" src="photos/169.jpg"></div>
+        <div class="peek after" aria-hidden="true"><img alt=""></div>
+        <button class="circle prev" aria-label="Previous photo"><svg aria-hidden="true"><use href="#left"/></svg></button>
+        <button class="circle next" aria-label="Next photo"><svg aria-hidden="true"><use href="#right"/></svg></button>
+        <button class="circle expand" aria-label="Expand slideshow" title="Expand slideshow"><svg aria-hidden="true"><use href="#expand"/></svg></button>
+      </div>
+      <div class="controls">
+        <button id="browse"><svg aria-hidden="true"><use href="#grid"/></svg><span>All photos</span></button>
+        <button class="primary" id="toggle"><svg aria-hidden="true"><use href="#play"/></svg><span>Play</span></button>
+        <span id="count"></span>
+      </div>
+      <input type="range" min="1" value="1" aria-label="Go to photo" id="seek">
+      <p id="caption" aria-live="polite" aria-atomic="true" style="display: none !important;"></p>
+    </div>
+    <noscript>Please enable JavaScript for playback. <a href="photos/169.jpg">Open the first portrait.</a></noscript>
+  </section>
+
+  <section id="video" aria-labelledby="video-title">
+    <h2 id="video-title" class="sprigs"><svg aria-hidden="true"><use href="#sprig"/></svg>Memorial Video<svg aria-hidden="true"><use href="#sprig"/></svg></h2>
+    <video id="player" controls playsinline preload="metadata" poster="video/poster.jpg" src="video/1-my-first-fan.mp4" aria-label="Linda’s memorial video">
+      <track kind="captions" srclang="en" label="English" src="video/1-my-first-fan.vtt">
+    </video>
+    <div id="parts" role="group" aria-label="Songs in the memorial video">
+      <button data-part="1-my-first-fan" aria-pressed="true">My First Fan <span>5:27</span></button>
+      <button data-part="2-all-of-us-here" aria-pressed="false">All of Us Here <span>4:53</span></button>
+      <button data-part="3-angel-in-the-stands" aria-pressed="false">Angel in the Stands <span>5:08</span></button>
+    </div>
+    <p class="fine">The video plays straight through all three songs, about 15 minutes. Choose a song to start there.</p>
+  </section>
+
+  <section id="story" aria-labelledby="story-title">
+    <div class="story-inner">
+      <img src="photos/027.jpg" loading="lazy" alt="Linda in a white cardigan on a wooden walkway among sunlit trees">
+          <div>
+              <h2 id="story-title">Her Story</h2>
+
+              <p>Linda Lynnette Autry (née Ferrell) was born on March 21, 1949, and passed away on December 21, 2026, at the age of 77, leaving behind a beautiful legacy of love, family, and cherished memories. A beloved mother, grandmother, great-grandmother, sister, and friend, Linda held a special place in the hearts of those who knew and loved her.</p>
+
+              <h3>Her Early Years</h3>
+
+              <p>Linda was born in Jacksonville, North Carolina, to Elvis Ferrell and Adelle Ferrell (née Battle). She grew up in Jacksonville alongside her three sisters and one brother, where her lifelong story and love for family began.</p>
+
+              <h3>Her Greatest Legacy</h3>
+
+              <p>One of Linda's greatest legacies was the beautiful family she leaves behind. Through her four children, 17 grandchildren, and 15 great-grandchildren, her love extended across generations.</p>
+
+              <h4>Her Children</h4>
+
+              <p>Robin Anderson (Eddie Anderson), Van Autry (Jo Autry), Shon Autry, and Windy Hoover (Dennis Hoover).</p>
+
+              <h4>Her Grandchildren</h4>
+
+              <p>Sarah Anderson, Katie Anderson (Jenna Cheramie), Anthony Anderson (Colleen Anderson), Chris Autry (Briana Autry), Brooke Autry, Maggie Black (Danny Black), Ashley Drury (Wyatt Drury), Lisa Autry (Chance Wedgeworth), Mason Autry, Linley Autry, Kaila McCrane (Danny Mccraine), Beau Autry (Sophia Garcia), Morgan Autry, Reagan Autry, Coop Autry, Heath Autry (Alexis Autry), and Micah Autry.</p>
+
+              <h4>Her Great-Grandchildren</h4>
+
+              <p>Joshua Autry, Gabbie Black, Bentley Black, Kameron Hines, Ally Butler, Toshiro Autry, Rowan Bannister, River Drury, Harper Drury, Callum Autry, Aubrey Westbrook (Blake Westbrook), Caleb Anderson, Gabe Anderson, Maddie Anderson, and Brock Anderson.</p>
+
+              <h3>A Lifetime of Beautiful Memories</h3>
+
+              <p>From birthdays and graduations to weddings and Christmas celebrations, Linda shared countless milestones with her family. Whether traveling to the mountains, enjoying the ocean, visiting Las Vegas, or simply spending time together, these moments became memories that her family will treasure forever.</p>
+
+              <p>The photographs she leaves behind tell the story of a lifetime filled with family, laughter, celebrations, and love. Each one is a reminder of the special moments they were fortunate enough to share with her.</p>
+
+              <h3>The Little Things That Made Her Linda</h3>
+
+              <p>Linda found joy in the simple pleasures of life. She loved the color green, the beauty of butterflies, a good shopping trip, and spending time with her beloved dachshunds.</p>
+
+              <p>She enjoyed watching crime shows and <em>House</em>, and she was a devoted New Orleans Saints fan. These little things were part of what made Linda uniquely herself and will forever bring a smile to the faces of those who remember her.</p>
+
+              <h3>Forever in Our Hearts</h3>
+
+              <p>Although Linda is no longer physically with us, her presence will continue to be felt in the lives of her children, grandchildren, and great-grandchildren. Her legacy lives on through the memories they share, the traditions they carry forward, and the love that connects them all.</p>
+
+              <p>May every butterfly that passes by, every Saints game, and every family gathering serve as a gentle reminder that she is never truly far away.</p>
+
+              <p>She will be deeply missed, endlessly loved, and forever remembered.</p>
+
+              <p style="text-align: center; margin-top: 2rem;">
+                  <em><strong>Her wings were ready, but our hearts were not.</strong></em>
+              </p>
+          </div>
+    </div>
+  </section>
+
+  <section id="tributes" aria-labelledby="tributes-title">
+    <img class="butterfly" src="assets/butterfly.svg" alt="">
+    <h2 id="tributes-title">Tributes</h2>
+    <p>What’s a moment with Linda you’d like to remember?</p>
+    <button class="primary write"><svg aria-hidden="true"><use href="#heart"/></svg>Leave a Tribute</button>
+    <p class="fine" id="privacy">Tributes stay in this browser on this device.</p>
+    <div id="messages" aria-live="polite"></div>
+  </section>
+</main>
+<footer><a href="#home">Linda Autry &nbsp; · &nbsp; 1949–2026</a><a href="#home">Back to top ↑</a></footer>
+<dialog id="guestbook" aria-labelledby="guest-title">
+  <button class="circle dismiss" aria-label="Close"><svg aria-hidden="true"><use href="#close"/></svg></button>
+  <h2 id="guest-title">Leave a Tribute</h2>
+  <form>
+    <label>Your name<input name="author" required maxlength="70" autocomplete="name"></label>
+    <label>Your memory of Linda<textarea name="memory" required maxlength="2000" rows="5"></textarea></label>
+    <p class="fine" id="notice">Saved only in this browser. Messages aren’t sent to the family or other visitors.</p>
+    <button class="primary" type="submit">Save tribute</button>
+  </form>
+</dialog>
+<dialog id="library" aria-labelledby="gallery-title">
+  <button class="circle dismiss" aria-label="Close album"><svg aria-hidden="true"><use href="#close"/></svg></button>
+  <h2 id="gallery-title">Photo Album</h2>
+  <p id="album-count"></p>
+  <div id="tiles"></div>
+</dialog>
+<dialog id="theater" aria-label="Expanded slideshow"></dialog>
+</body>
+</html>
