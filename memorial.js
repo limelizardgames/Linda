@@ -42,7 +42,7 @@ function render() {
 function schedule() {
   clearTimeout(timer);
   if (playing && (visible || theater.open) && !document.hidden && !library.open && !guestbook.open) {
-    timer = setTimeout(() => move(1, false), slideDuration);
+    timer = setTimeout(() => move(1), slideDuration);
   }
 }
 function play(on) {
@@ -52,12 +52,14 @@ function play(on) {
   caption.setAttribute('aria-live', on ? 'off' : 'polite');
   schedule();
 }
-function move(step, manual = true) {
-  if (manual) play(false);
-  position = (position + step + album.length) % album.length;
+// Once started, the slideshow loops until someone presses Pause or plays the video.
+// Changing photos by hand only restarts the timer for the photo on screen.
+function goTo(index) {
+  position = (index + album.length) % album.length;
   render();
   schedule();
 }
+const move = step => goTo(position + step);
 function showViewer() {
   viewer.focus({preventScroll:true});
   viewer.scrollIntoView({block:'center'});
@@ -92,7 +94,7 @@ $('#watch').onclick = event => {
   showViewer();
   play(true);
 };
-seek.oninput = () => {play(false); position = Number(seek.value) - 1; render();};
+seek.oninput = () => goTo(Number(seek.value) - 1);
 viewer.addEventListener('keydown', event => {
   if (event.metaKey || event.altKey || event.ctrlKey || event.target === seek) return;
   if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
@@ -133,8 +135,7 @@ function fillGallery() {
     if (i === position) tile.setAttribute('aria-current','true');
     tile.append(image);
     tile.onclick = () => {
-      position = i;
-      render();
+      goTo(i);
       library.close();
       showViewer();
     };
@@ -146,10 +147,12 @@ function fillGallery() {
 $('#album-count').textContent = album.length + ' photos';
 $('#browse').setAttribute('aria-label','Browse all photos');
 $('#browse').onclick = () => {
-  play(false);
   library.showModal();
+  schedule();
   fillGallery();
 };
+library.addEventListener('close', schedule);
+guestbook.addEventListener('close', schedule);
 document.querySelectorAll('.dismiss').forEach(btn => {
   btn.onclick = () => btn.closest('dialog').close();
 });
@@ -237,7 +240,7 @@ function saveMessages() {
   drawMessages();
 }
 document.querySelectorAll('.write').forEach(button => {
-  button.onclick = () => {play(false); player.pause(); guestbook.showModal();};
+  button.onclick = () => {player.pause(); guestbook.showModal(); schedule();};
 });
 $('form').onsubmit = event => {
   event.preventDefault();
